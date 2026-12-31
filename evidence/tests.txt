@@ -1,0 +1,38 @@
+false-success-guard — test evidence (generated, not typed)
+
+RED PHASE — package absent (fsg/ moved away)
+ERROR: test_json_output_is_machine_readable (test_cli.TestCliExitCodes.test_json_output_is_machine_readable)
+ERROR: test_core (unittest.loader._FailedTest.test_core)
+Ran 9 tests in 0.298s
+FAILED (failures=7, errors=2)
+red exit=1
+
+GREEN PHASE — implementation present
+Ran 18 tests in 0.640s
+OK
+green exit=0
+
+Full green output:
+test_allow_unverified_flag_turns_it_into_pass (test_cli.TestCliExitCodes.test_allow_unverified_flag_turns_it_into_pass) ... ok
+test_effect_subcommand_records_failure_and_verify_flags_it (test_cli.TestCliExitCodes.test_effect_subcommand_records_failure_and_verify_flags_it) ... ok
+test_exit_one_on_false_success (test_cli.TestCliExitCodes.test_exit_one_on_false_success) ... ok
+test_exit_three_when_unverified (test_cli.TestCliExitCodes.test_exit_three_when_unverified) ... ok
+test_exit_zero_on_good_report (test_cli.TestCliExitCodes.test_exit_zero_on_good_report) ... ok
+test_json_output_is_machine_readable (test_cli.TestCliExitCodes.test_json_output_is_machine_readable) ... ok
+test_malformed_json_exits_four (test_cli.TestCliExitCodes.test_malformed_json_exits_four) ... ok
+test_missing_report_exits_four (test_cli.TestCliExitCodes.test_missing_report_exits_four) ... ok
+test_fail_on_malformed_claim (test_core.TestFalseSuccessIsRejected.test_fail_on_malformed_claim) ... ok
+test_fail_on_nonzero_exit (test_core.TestFalseSuccessIsRejected.test_fail_on_nonzero_exit) ... ok
+test_fail_when_effect_failed_and_names_it (test_core.TestFalseSuccessIsRejected.test_fail_when_effect_failed_and_names_it) ... ok
+test_fail_when_effect_missing_ok_field (test_core.TestFalseSuccessIsRejected.test_fail_when_effect_missing_ok_field) ... ok
+test_fail_when_interrupted_even_with_zero_exit (test_core.TestFalseSuccessIsRejected.test_fail_when_interrupted_even_with_zero_exit) ... ok
+test_fail_when_not_finished (test_core.TestFalseSuccessIsRejected.test_fail_when_not_finished) ... ok
+test_pass_when_exit_zero_finished_and_effect_ok (test_core.TestPass.test_pass_when_exit_zero_finished_and_effect_ok) ... ok
+test_allow_unverified_passes_with_warning (test_core.TestUnverifiedIsNotPass.test_allow_unverified_passes_with_warning) ... ok
+test_empty_effects_list_is_unverified_not_pass (test_core.TestUnverifiedIsNotPass.test_empty_effects_list_is_unverified_not_pass) ... ok
+test_unverified_when_no_effects (test_core.TestUnverifiedIsNotPass.test_unverified_when_no_effects) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.640s
+
+OK
