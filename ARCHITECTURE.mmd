@@ -1,0 +1,20 @@
+flowchart TD
+    runner[Runner reports a run] --> claim[Claim: status, exit code, finished]
+    probe[Operator names an effect] --> cmd[Run command, no shell]
+    cmd --> result[Exit code and stderr tail]
+    result --> effect[Effect record: name, ok, detail]
+    claim --> eval{Evaluate}
+    effect --> eval
+    eval -->|interrupted or not finished or non-zero exit| FAIL[FAIL exit 1]
+    eval -->|no effects and defective claim| FAIL2[FAIL exit 1]
+    eval -->|no effects and clean claim| VERIFY{Verify override}
+    eval -->|any effect false or no ok| FAIL3[FAIL exit 1]
+    eval -->|all effects true and clean claim| PASS[PASS exit 0]
+    VERIFY -->|allow-unverified| PASSW[PASS exit 0 with warning]
+    VERIFY -->|default| UNVER[UNVERIFIED exit 3]
+    FAIL --> out[Exit code is the verdict]
+    FAIL2 --> out
+    FAIL3 --> out
+    PASS --> out
+    PASSW --> out
+    UNVER --> out
