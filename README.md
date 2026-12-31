@@ -159,7 +159,7 @@ assert verdict.ok and verdict.status == "PASS"
 python3 -m unittest discover -s tests -v
 ```
 
-20 tests. The suite was written first and ran red (7 failures, 2 errors, exit 1)
+21 tests. The suite was written first and ran red (8 failures, 2 errors, exit 1)
 before the package existed, then green (exit 0). See `evidence/tests.txt`.
 
 ## License
