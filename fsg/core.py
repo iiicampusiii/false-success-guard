@@ -49,6 +49,9 @@ def evaluate(claim, effects, allow_unverified: bool = False) -> Verdict:
         return Verdict(False, EXIT_USAGE, "FAIL", ["effects must be a JSON array"], warnings)
 
     if not effects:
+        if reasons:
+            reasons.append("no effect evidence, and the claim is already defective")
+            return Verdict(False, EXIT_FAIL, "FAIL", reasons, warnings)
         if allow_unverified:
             warnings.append("no effect evidence; success accepted by --allow-unverified")
             return Verdict(True, EXIT_PASS, "PASS", reasons, warnings)

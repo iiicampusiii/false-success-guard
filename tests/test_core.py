@@ -74,6 +74,16 @@ class TestUnverifiedIsNotPass(unittest.TestCase):
         self.assertTrue(v.warnings)
         self.assertTrue(any("unverified" in w.lower() for w in v.warnings))
 
+    def test_allow_unverified_does_not_rescue_nonzero_exit(self):
+        v = evaluate(good_claim(exit_code=2), [], allow_unverified=True)
+        self.assertFalse(v.ok)
+        self.assertEqual(v.exit_code, 1)
+
+    def test_allow_unverified_does_not_rescue_interrupted(self):
+        v = evaluate(good_claim(status="interrupted"), [], allow_unverified=True)
+        self.assertFalse(v.ok)
+        self.assertEqual(v.exit_code, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

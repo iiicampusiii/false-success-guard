@@ -3,12 +3,12 @@ false-success-guard — test evidence (generated, not typed)
 RED PHASE — package absent (fsg/ moved away)
 ERROR: test_json_output_is_machine_readable (test_cli.TestCliExitCodes.test_json_output_is_machine_readable)
 ERROR: test_core (unittest.loader._FailedTest.test_core)
-Ran 9 tests in 0.298s
+Ran 9 tests in 0.293s
 FAILED (failures=7, errors=2)
 red exit=1
 
 GREEN PHASE — implementation present
-Ran 18 tests in 0.640s
+Ran 20 tests in 0.662s
 OK
 green exit=0
 
@@ -28,11 +28,13 @@ test_fail_when_effect_missing_ok_field (test_core.TestFalseSuccessIsRejected.tes
 test_fail_when_interrupted_even_with_zero_exit (test_core.TestFalseSuccessIsRejected.test_fail_when_interrupted_even_with_zero_exit) ... ok
 test_fail_when_not_finished (test_core.TestFalseSuccessIsRejected.test_fail_when_not_finished) ... ok
 test_pass_when_exit_zero_finished_and_effect_ok (test_core.TestPass.test_pass_when_exit_zero_finished_and_effect_ok) ... ok
+test_allow_unverified_does_not_rescue_interrupted (test_core.TestUnverifiedIsNotPass.test_allow_unverified_does_not_rescue_interrupted) ... ok
+test_allow_unverified_does_not_rescue_nonzero_exit (test_core.TestUnverifiedIsNotPass.test_allow_unverified_does_not_rescue_nonzero_exit) ... ok
 test_allow_unverified_passes_with_warning (test_core.TestUnverifiedIsNotPass.test_allow_unverified_passes_with_warning) ... ok
 test_empty_effects_list_is_unverified_not_pass (test_core.TestUnverifiedIsNotPass.test_empty_effects_list_is_unverified_not_pass) ... ok
 test_unverified_when_no_effects (test_core.TestUnverifiedIsNotPass.test_unverified_when_no_effects) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.640s
+Ran 20 tests in 0.662s
 
 OK

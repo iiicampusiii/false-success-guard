@@ -1,0 +1,5 @@
+MODEL: gemini-3.5-flash
+VERDICT: FAIL
+
+1. **Major**: `fsg/core.py` in function `evaluate`.
+   `--allow-unverified` converts failures under rules 2, 3, and 4 into a `PASS` (exit code 0) when `effects` is empty. DESIGN.md explicitly states: *"`
