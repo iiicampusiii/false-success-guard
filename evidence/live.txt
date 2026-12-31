@@ -13,3 +13,17 @@ $ curl -s -o /dev/null -w '%{http_code}' -L https://github.com/iiicampusiii/fals
 
 topics: cli,exit-codes,false-success,python,reliability,stdlib,tooling,verification
 HTTP 200
+
+=== content readback (README + cover) ===
+$ gh api repos/iiicampusiii/false-success-guard/contents/README.md --jq '.sha'  vs  local git hash-object README.md
+remote: db2a6b013a6aedc14dc19d6519dc15f4d8aacf0a
+local:  db2a6b013a6aedc14dc19d6519dc15f4d8aacf0a
+$ gh api repos/iiicampusiii/false-success-guard/contents/cover.png --jq '.sha'  vs  local git hash-object cover.png
+remote: b7d3890a35073d354e725b0e13d34a3624cc47c4
+local:  b7d3890a35073d354e725b0e13d34a3624cc47c4
+$ gh api repos/iiicampusiii/false-success-guard/contents/README.md --jq '.size'  vs  local bytes
+remote: 5761
+local:  5761
+$ gh api repos/iiicampusiii/false-success-guard --jq '{topics: (.topics|length), homepage, license: .license.spdx_id}'
+{"homepage":null,"license":"MIT","topics":8}
+HTTP 200 (repo page)
