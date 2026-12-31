@@ -87,6 +87,17 @@ class TestCliExitCodes(unittest.TestCase):
             self.assertEqual(r2.returncode, 1)
             self.assertIn("marker", r2.stdout)
 
+    def test_effect_preserves_a_double_dash_inside_the_command(self):
+        with tempfile_dir() as d:
+            p = write_report(os.path.join(d, "run.json"), GOOD, [GOOD_EFFECT])
+            code = "import sys; raise SystemExit(0 if '--' in sys.argv[1:] else 1)"
+            r = run_cli("effect", "--report", p, "--name", "dash", "--",
+                        sys.executable, "-c", code, "--")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            with open(p, encoding="utf-8") as fh:
+                data = json.load(fh)
+            self.assertTrue(data["effects"][-1]["ok"])
+
 
 def tempfile_dir():
     import tempfile

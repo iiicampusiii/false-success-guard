@@ -69,7 +69,9 @@ def cmd_verify(args):
 
 def cmd_effect(args):
     claim, effects = load_report(args.report)
-    command = [arg for arg in args.command if arg != "--"]
+    command = list(args.command)
+    if command and command[0] == "--":
+        command = command[1:]
     if not command:
         raise ReportError("no command given after --")
     try:

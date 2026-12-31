@@ -23,7 +23,7 @@ It returns PASS only when the claim is a clean completion AND every effect is tr
 - `fsg verify --report run.json [--allow-unverified] [--json]`
   Prints `PASS`/`FAIL`/`UNVERIFIED` and the reasons, exits 0/1/3/4. With `--json` the verdict is machine-readable on stdout and all human text goes to stderr.
 - `fsg effect --report run.json --name NAME -- CMD...`
-  Runs `CMD` (argument vector, no shell) and appends/updates the effect named `NAME` with `ok = (exit code == 0)` and a short detail. Exit 4 if the report is missing or has no `run` object. It exits 0 once the probe is recorded even when the probe failed, because recording a probe is not the verdict; run `fsg verify` for the verdict.
+  Runs `CMD` (argument vector, no shell) and appends/updates the effect named `NAME` with `ok = (exit code == 0)` and a short detail. A leading `--` is the option delimiter and is not part of the command; any later `--` is passed through unchanged. Exit 4 if the report is missing or has no `run` object. It exits 0 once the probe is recorded even when the probe failed, because recording a probe is not the verdict; run `fsg verify` for the verdict.
 
 ## What it explicitly does NOT do
 - It does not execute the work being reported. It verifies a report and its effects; it does not deploy, build or repair anything.
