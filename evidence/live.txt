@@ -1,0 +1,15 @@
+live readback — generated, not typed
+date: 2026-12-31T07:32:08Z
+repo: https://github.com/iiicampusiii/false-success-guard
+
+$ gh api repos/iiicampusiii/false-success-guard --jq '{full_name, description, topics: (.topics|length), visibility, default_branch}'
+{"default_branch":"main","description":"Verify that a run's success claim is backed by independent effects before trusting it: exit 0 with no evidence is UNVERIFIED, a false effect FAILs, interrupted runs never pass.","full_name":"iiicampusiii/false-success-guard","topics":8,"visibility":"public"}
+
+$ gh api repos/iiicampusiii/false-success-guard/contents/README.md --jq '.sha'
+db2a6b013a6aedc14dc19d6519dc15f4d8aacf0a
+
+$ curl -s -o /dev/null -w '%{http_code}' -L https://github.com/iiicampusiii/false-success-guard
+200
+
+topics: cli,exit-codes,false-success,python,reliability,stdlib,tooling,verification
+HTTP 200
