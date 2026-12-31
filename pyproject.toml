@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "false-success-guard"
+version = "0.1.0"
+description = "Verify that a run's success claim is backed by independent effects before trusting it."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "iiicamposiii" }]
+dependencies = []
+keywords = ["verification", "exit-codes", "false-success", "reliability", "stdlib"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+fsg = "fsg.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fsg*"]
